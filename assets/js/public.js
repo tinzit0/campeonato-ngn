@@ -1,7 +1,7 @@
 import {
   cargarPublico, enVivo, esc, escudo, htmlLlave, fasesPara, nombreFase,
   sincronizarHora, segundosPartido, formatoReloj, tiempoLabel, ahora,
-} from "./core.js";
+} from "./core.js?v=20261127c";
 
 const $ = (s) => document.querySelector(s);
 const INICIO = new Date("2026-12-19T16:00:00-03:00").getTime();

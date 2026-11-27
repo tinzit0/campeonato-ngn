@@ -1,7 +1,7 @@
 import {
   db, esc, escudo, htmlLlave, nombreFase, fasesPara, COLORES,
   sincronizarHora, segundosPartido, formatoReloj, tiempoLabel,
-} from "./core.js";
+} from "./core.js?v=20261127c";
 
 const $ = (s) => document.querySelector(s);
 const leer = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };

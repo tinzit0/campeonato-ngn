@@ -527,7 +527,7 @@ main > section { position: relative; padding: clamp(80px, 10vw, 128px) 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .franja-pista { animation: none !important; }
+  .franja .franja-pista { animation-duration: 70s !important; animation-iteration-count: infinite !important; animation-delay: 0s !important; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
 }
 
