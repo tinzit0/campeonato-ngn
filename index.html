@@ -11,6 +11,7 @@
   <meta property="og:description" content="Sábado 19 de diciembre, desde las 16:00, Canchas Ríos de Chile. Equipos, llave y partido en vivo.">
   <meta property="og:image" content="assets/img/afiche.jpg">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/emblema-dinastia.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -23,13 +24,13 @@
     <div class="wrap">
       <a class="marca" href="#inicio" aria-label="Campeonato Nonguen, inicio">
         <img class="marca-escudo" src="assets/img/escudo-u.webp" width="258" height="302" alt="">
-        <span class="marca-txt">Nong<b>u</b>en</span>
+        <img class="marca-letrero" src="assets/img/nonguen-letrero.webp" width="348" height="61" alt="Nonguen">
       </a>
       <ul class="nav-links" id="menu">
         <li><a href="#equipos">Equipos</a></li>
         <li><a href="#vivo">En vivo</a></li>
         <li><a href="#llave">Llave</a></li>
-        <li><a href="#la-u">La U</a></li>
+        <li><a href="#la-u">La hinchada</a></li>
       </ul>
       <a class="btn nav-cta" href="#vivo">Partido en vivo</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span></button>
@@ -72,15 +73,18 @@
             <a class="btn btn-ghost" href="#llave">Ver la llave</a>
           </div>
         </div>
-        <figure class="afiche" data-pop>
+        <div class="afiche-wrap" data-pop>
+        <figure class="afiche">
           <img src="assets/img/afiche.jpg" width="1101" height="1446" alt="Afiche del Campeonato Nonguen Pro Fondos 100 Años: sábado 19 de diciembre desde las 16 horas en Canchas Ríos de Chile, venta de bebestibles y comestibles." fetchpriority="high">
         </figure>
+        <img class="sticker" src="assets/img/emblema-dinastia.webp" width="234" height="303" alt="Emblema de la hinchada de Nonguen: La Dinastía Sigue">
+        </div>
       </div>
     </section>
 
     <div class="franja" aria-hidden="true">
       <div class="franja-fila">
-        <span>Vamos la U</span><img src="assets/img/escudo-u.webp" alt=""><span>El Romántico Viajero</span><img src="assets/img/escudo-u.webp" alt=""><span>Desde 1927</span><img src="assets/img/escudo-u.webp" alt=""><span>Los de Abajo</span><img src="assets/img/escudo-u.webp" alt=""><span>Nonguen es azul</span><img src="assets/img/escudo-u.webp" alt="">
+        <span>Vamos la U</span><img src="assets/img/escudo-u.webp" alt=""><span>Los de Abajo Nonguen</span><img class="f-ngn" src="assets/img/ngn.webp" alt=""><span>La dinastía sigue</span><img src="assets/img/escudo-u.webp" alt=""><span>El Romántico Viajero</span><img class="f-ngn" src="assets/img/ngn.webp" alt=""><span>Nonguen es azul</span><img src="assets/img/escudo-u.webp" alt="">
       </div>
     </div>
 
@@ -126,19 +130,22 @@
 
     <section id="la-u" class="sec-u">
       <div class="wrap u-grid">
-        <div class="u-escudo">
-          <img src="assets/img/escudo-u.webp" width="258" height="302" alt="Escudo de la Universidad de Chile, con el chuncho sobre la U">
+        <div class="u-arte">
+          <figure class="u-hinchada">
+            <img src="assets/img/hinchada.webp" width="306" height="284" alt="Ilustración de la hinchada azul de Nonguen con banderas y bengalas" loading="lazy">
+          </figure>
+          <img class="u-parche" src="assets/img/parche-los-de-abajo.webp" width="302" height="301" alt="Parche de Los de Abajo Nonguen" loading="lazy">
         </div>
         <div>
-          <span class="kicker">Centenario azul</span>
-          <h2 class="titulo">100 años de la U, celebrados en Nonguen</h2>
-          <p class="bajada">Lo que se junte en este campeonato va directo a los fondos del barrio para celebrar el centenario del Romántico Viajero. Se juega por la camiseta, por el barrio y por los 100 años del Bulla.</p>
-          <ul class="u-datos">
-            <li><b>1927</b><span>Año de fundación del club</span></li>
-            <li><b>Chuncho</b><span>La lechuza que corona el escudo</span></li>
-            <li><b>2011</b><span>Campeón de la Copa Sudamericana</span></li>
-            <li><b>Los de Abajo</b><span>La hinchada que nunca deja de cantar</span></li>
-          </ul>
+          <span class="kicker kicker-escudo"><img src="assets/img/escudo-u.webp" width="258" height="302" alt="">Los de Abajo · Nonguen</span>
+          <h2 class="titulo">La dinastía sigue en Nonguen</h2>
+          <p class="bajada">Un campeonato hecho por la hinchada azul del barrio. Lo que se junte va a los fondos para celebrar los 100 años de la Universidad de Chile: 1927 – 2027.</p>
+          <p class="bajada">Se juega por la camiseta, por la cancha de siempre y por los que alientan desde abajo.</p>
+          <div class="u-firma">
+            <img src="assets/img/escudo-u.webp" width="258" height="302" alt="Escudo de la Universidad de Chile">
+            <img src="assets/img/ngn.webp" width="301" height="147" alt="NGN, Nonguen" class="u-ngn">
+            <span>Centenario azul<br><b>1927 – 2027</b></span>
+          </div>
         </div>
       </div>
     </section>
@@ -148,10 +155,14 @@
     <p class="pie-grande" aria-hidden="true">Vamos la <span>U</span></p>
     <div class="wrap">
       <div class="pie-marca">
-        <img src="assets/img/escudo-u.webp" width="258" height="302" alt="">
+        <img src="assets/img/emblema-dinastia.webp" width="234" height="303" alt="">
         <p>Campeonato Nonguen · Pro Fondos 100 Años<br>Canchas Ríos de Chile, Nonguen.</p>
       </div>
-      <p>¡Cómo no te voy a querer! <a href="admin.html">Ingreso organización</a></p>
+      <p>¡Cómo no te voy a querer!</p>
+      <a class="btn btn-ghost btn-sm pie-admin" href="admin.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        Administrador
+      </a>
     </div>
   </footer>
 

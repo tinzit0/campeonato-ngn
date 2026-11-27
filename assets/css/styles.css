@@ -123,7 +123,8 @@ h2.titulo {
 }
 .marca-escudo { width: 40px; height: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); transition: transform 220ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .marca:hover .marca-escudo { transform: translateY(-2px); } }
-.marca-txt {font: italic 800 24px/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; color: #fff; }
+.marca-letrero { height: 28px; width: auto; border-radius: 4px; box-shadow: 0 4px 14px -6px rgba(0,0,0,0.6); }
+.marca-txt { font: italic 800 24px/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; color: #fff; }
 .marca-txt b { color: var(--rojo); font-weight: 800; }
 .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .nav-links a {
@@ -204,8 +205,15 @@ h2.titulo {
 .afiche {
   position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden;
   box-shadow: 0 40px 80px -30px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.12);
-  aspect-ratio: 1101 / 1446; max-height: calc(100svh - 180px); justify-self: center;
+  aspect-ratio: 1101 / 1446; max-height: calc(100svh - 180px);
 }
+.afiche-wrap { position: relative; justify-self: center; }
+.sticker {
+  position: absolute; left: -48px; bottom: -36px; width: clamp(110px, 11vw, 150px); height: auto;
+  transform: rotate(-8deg); filter: drop-shadow(0 18px 24px rgba(0,0,0,0.55));
+  transition: transform 300ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .afiche-wrap:hover .sticker { transform: rotate(-8deg) translateY(-4px); } }
 .afiche img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .afiche:hover img { transform: scale(1.025); } }
 
@@ -228,7 +236,7 @@ h2.titulo {
 [data-enter] > *:nth-child(4) { animation-delay: 210ms; }
 [data-enter] > *:nth-child(5) { animation-delay: 280ms; }
 [data-enter] > *:nth-child(6) { animation-delay: 330ms; }
-.afiche[data-pop] { animation: aparecer 900ms var(--ease-out) 120ms both; }
+.afiche-wrap[data-pop] { animation: aparecer 900ms var(--ease-out) 120ms both; }
 
 /* ---------- Secciones ---------- */
 main > section { position: relative; padding: clamp(80px, 10vw, 128px) 0; }
@@ -355,15 +363,6 @@ main > section { position: relative; padding: clamp(80px, 10vw, 128px) 0; }
 }
 
 /* ---------- Formulario ---------- */
-.form-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
-.pasos { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 14px; counter-reset: p; }
-.pasos li { counter-increment: p; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; color: var(--tenue); }
-.pasos li::before {
-  content: counter(p); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
-  background: var(--rojo); color: #fff; font: italic 800 24px/1 var(--display);
-}
-.pasos strong { display: block; color: #fff; font: italic 800 22px/1.1 var(--display); text-transform: uppercase; margin-top: 2px; }
-
 .form {
   background: var(--panel-solido); border: 1px solid var(--linea); border-radius: var(--r-lg); padding: clamp(20px, 3vw, 36px);
   display: grid; gap: 18px;
@@ -410,6 +409,7 @@ main > section { position: relative; padding: clamp(80px, 10vw, 128px) 0; }
 }
 .franja span { font: italic 800 clamp(22px, 2.6vw, 34px)/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
 .franja img { width: clamp(26px, 2.6vw, 36px); height: auto; flex: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35)); }
+.franja img.f-ngn { width: clamp(44px, 4.4vw, 60px); border-radius: 4px; border: 2px solid #fff; }
 
 .sec-u {
   overflow: hidden;
@@ -422,18 +422,22 @@ main > section { position: relative; padding: clamp(80px, 10vw, 128px) 0; }
   font: italic 800 min(60vw, 640px)/1 var(--display); color: rgba(255,255,255,0.04); pointer-events: none;
 }
 .u-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
-.u-escudo { display: grid; place-items: center; }
-.u-escudo img {
-  width: min(100%, 340px); filter: drop-shadow(0 30px 40px rgba(0,0,0,0.55));
-  transition: transform 400ms var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) { .u-escudo img:hover { transform: translateY(-4px) scale(1.02); } }
-.u-datos { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.u-datos li { padding: 16px 18px; border-radius: var(--r); background: rgba(3,13,51,0.45); border: 1px solid var(--linea); border-left: 4px solid var(--rojo); }
-.u-datos b { display: block; font: italic 800 34px/1 var(--display); text-transform: uppercase; color: #fff; }
-.u-datos span { display: block; margin-top: 6px; font-size: 15px; color: var(--tenue); }
 
-.equipo .sello { position: absolute; right: 14px; bottom: 16px; width: 34px; height: auto; opacity: 0.85; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)); }
+.equipo .sello { position: absolute; right: 14px; bottom: 16px; width: 44px; height: auto; border-radius: 3px; opacity: 0.9; box-shadow: 0 4px 10px -4px rgba(0,0,0,0.6); }
+.vacio-emblema { width: 96px; height: auto; margin: 0 auto 16px; opacity: 0.9; }
+.u-arte { position: relative; max-width: 460px; justify-self: center; width: 100%; }
+.u-hinchada { margin: 0; border-radius: var(--r-lg); overflow: hidden; border: 3px solid #fff; box-shadow: 0 40px 70px -30px rgba(0,0,0,0.85); aspect-ratio: 306 / 284; }
+.u-hinchada img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .u-hinchada:hover img { transform: scale(1.03); } }
+.u-parche { position: absolute; right: -28px; bottom: -40px; width: 42%; height: auto; transform: rotate(7deg); filter: drop-shadow(0 18px 24px rgba(0,0,0,0.6)); }
+.u-firma { display: flex; align-items: center; gap: 14px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--linea); }
+.u-firma img { width: 40px; height: auto; }
+.u-firma img.u-ngn { width: 70px; border-radius: 4px; }
+.u-firma span { font: 600 13px/1.3 var(--texto); letter-spacing: 0.12em; text-transform: uppercase; color: var(--tenue); }
+.u-firma b { font: italic 800 26px/1 var(--display); letter-spacing: 0; color: #fff; }
+.pie-admin { min-height: 44px; }
+.login-emblema { display: block; width: 110px; margin: 0 auto 4px; }
+.login-emblema img { width: 100%; height: auto; filter: drop-shadow(0 14px 20px rgba(0,0,0,0.5)); }
 
 /* ---------- Footer ---------- */
 .pie-marca { display: flex; align-items: center; gap: 14px; }
@@ -447,8 +451,10 @@ main > section { position: relative; padding: clamp(80px, 10vw, 128px) 0; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
-  .hero-grid, .form-grid, .u-grid { grid-template-columns: 1fr; }
-  .u-escudo img { width: 200px; }
+  .hero-grid, .u-grid { grid-template-columns: 1fr; }
+  .u-arte { max-width: 340px; margin-bottom: 32px; }
+  .u-parche { right: -12px; }
+  .sticker { left: -12px; bottom: -24px; width: 96px; }
   .franja-fila { justify-content: flex-start; }
   .afiche { max-width: 420px; width: 100%; max-height: none; }
   .hero { padding-top: 96px; }
@@ -465,15 +471,13 @@ main > section { position: relative; padding: clamp(80px, 10vw, 128px) 0; }
   .hero-acciones { margin-top: 20px; }
   .hero-acciones .btn { flex: 1 1 100%; }
   .dos { grid-template-columns: 1fr; }
-  .u-datos { grid-template-columns: 1fr; }
-  .flyer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .flyer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .equipo { min-height: 180px; padding: 14px; border-radius: var(--r); }
   .equipo .escudo { width: 48px; height: 54px; font-size: 19px; }
   .equipo h3 { font-size: 21px; margin-top: 12px; }
   .equipo .num { font-size: 38px; right: 12px; top: 10px; }
   .equipo .sello { width: 26px; right: 10px; bottom: 12px; }
-  .u-datos b { font-size: 28px; }
-  .marcador-fila { grid-template-columns: 1fr; text-align: center; }
+    .marcador-fila { grid-template-columns: 1fr; text-align: center; }
   .lado, .lado.der { flex-direction: column; text-align: center; }
   .goles { justify-content: center; }
   .cuenta div { flex: 1; min-width: 0; }

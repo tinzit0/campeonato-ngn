@@ -44,7 +44,7 @@ function pintarFlyer() {
     `<span class="chip"><b>${aprobados.length}</b> ${aprobados.length === 1 ? "equipo" : "equipos"}</span>` +
     (f.fases ? `<span class="chip rojo">Se parte en ${f.fases[0]}</span>` : "");
   if (!aprobados.length) {
-    $("#flyer").innerHTML = `<div class="vacio" style="grid-column:1/-1"><strong>Aún no hay equipos confirmados</strong>La organización está armando la lista. Apenas se sumen los equipos, aparecen aquí con sus colores.</div>`;
+    $("#flyer").innerHTML = `<div class="vacio" style="grid-column:1/-1"><img class="vacio-emblema" src="assets/img/emblema-dinastia.webp" width="234" height="303" alt=""><strong>Aún no hay equipos confirmados</strong>La organización está armando la lista. Apenas se sumen los equipos, aparecen aquí con sus colores.</div>`;
     return;
   }
   $("#flyer").innerHTML = aprobados.map((t, i) => `
@@ -52,7 +52,7 @@ function pintarFlyer() {
       <span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
       ${escudo(t)}
       <h3>${esc(t.name)}</h3>
-      <img class="sello" src="assets/img/escudo-u.webp" width="258" height="302" alt="">
+      <img class="sello" src="assets/img/ngn.webp" width="301" height="147" alt="">
     </article>`).join("");
 }
 
