@@ -7,7 +7,7 @@
   <meta name="description" content="Panel de la organización del Campeonato Nonguen: equipos, llave, marcador y reloj.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#030d33">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 4h52v30c0 14-12 24-26 28C18 58 6 48 6 34z' fill='%230b3fa8' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M20 16v18a12 12 0 0 0 24 0V16h-8v18a4 4 0 0 1-8 0V16z' fill='%23e0142c'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,12 +17,16 @@
   <section class="login" id="login">
     <form class="form" id="form-login">
       <a class="marca" href="index.html" aria-label="Volver al sitio">
-        <span class="marca-u" aria-hidden="true">U</span>
+        <img class="marca-escudo" src="assets/img/escudo-u.webp" width="258" height="302" alt="">
         <span class="marca-txt">Nong<b>u</b>en</span>
       </a>
       <h1 class="display" style="margin:8px 0 0;font-size:44px;color:#fff">Organización</h1>
       <div class="campo">
-        <label for="clave">Clave de administración</label>
+        <label for="correo">Correo</label>
+        <input id="correo" type="email" autocomplete="username" inputmode="email" required>
+      </div>
+      <div class="campo">
+        <label for="clave">Contraseña</label>
         <input id="clave" type="password" autocomplete="current-password" required>
         <span class="error" id="e-clave" role="alert"></span>
       </div>
@@ -34,7 +38,7 @@
     <header class="admin-top">
       <div class="wrap">
         <a class="marca" href="index.html" target="_blank" rel="noopener" aria-label="Ver el sitio público">
-          <span class="marca-u" aria-hidden="true">U</span>
+          <img class="marca-escudo" src="assets/img/escudo-u.webp" width="258" height="302" alt="">
           <span class="marca-txt">Nong<b>u</b>en</span>
         </a>
         <button class="btn-mini" type="button" id="salir">Salir</button>
@@ -80,11 +84,7 @@
             <input id="a-minutos" type="number" min="1" max="60" required>
           </div>
           <div class="campo">
-            <label for="a-insc">Inscripciones desde la web</label>
-            <select id="a-insc"><option value="true">Abiertas</option><option value="false">Cerradas</option></select>
-          </div>
-          <div class="campo">
-            <label for="a-clave">Clave nueva (opcional)</label>
+            <label for="a-clave">Contraseña nueva (opcional)</label>
             <input id="a-clave" type="password" autocomplete="new-password" minlength="8">
             <span class="ayuda">Mínimo 8 caracteres. Déjalo vacío para mantener la actual.</span>
           </div>
@@ -99,19 +99,11 @@
       <h2 class="display" id="m-titulo" style="margin:0;font-size:36px;color:#fff">Equipo</h2>
       <input type="hidden" id="m-id">
       <div class="campo"><label for="m-nombre">Nombre</label><input id="m-nombre" maxlength="40" required></div>
-      <div class="dos">
-        <div class="campo"><label for="m-sigla">Sigla (opcional)</label><input id="m-sigla" maxlength="3"></div>
-        <div class="campo"><label for="m-estado">Estado</label><select id="m-estado"><option value="aprobado">Confirmado</option><option value="pendiente">Pendiente</option></select></div>
-      </div>
-      <div class="dos">
-        <div class="campo"><label for="m-capitan">Capitán</label><input id="m-capitan" maxlength="60"></div>
-        <div class="campo"><label for="m-telefono">Teléfono</label><input id="m-telefono" type="tel" maxlength="20"></div>
-      </div>
+      <div class="campo"><label for="m-sigla">Sigla del escudo (opcional, hasta 3 letras)</label><input id="m-sigla" maxlength="3"></div>
       <fieldset class="campo" style="border:0;padding:0;margin:0">
         <legend style="font:700 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--azul-200);margin-bottom:8px">Color</legend>
         <div class="colores" id="m-colores"></div>
       </fieldset>
-      <div class="campo"><label for="m-jugadores">Jugadores (uno por línea)</label><textarea id="m-jugadores"></textarea></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="btn btn-sm" type="submit" value="guardar">Guardar equipo</button>
         <button class="btn btn-sm btn-ghost" type="button" id="m-cancelar">Cancelar</button>

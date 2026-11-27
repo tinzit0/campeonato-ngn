@@ -70,7 +70,7 @@ export const tiempoLabel = (m) => (m.period === 1 ? "1er tiempo" : m.period === 
 
 export async function cargarPublico() {
   const [eq, pa, cf] = await Promise.all([
-    db.from("ngn_teams").select("id,name,short,color,captain,players,status,created_at").order("created_at"),
+    db.from("ngn_teams").select("id,name,short,color,status,created_at").order("created_at"),
     db.from("ngn_matches").select("*").order("round").order("slot"),
     db.from("ngn_settings").select("*").eq("id", 1).maybeSingle(),
   ]);

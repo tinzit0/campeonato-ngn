@@ -33,9 +33,9 @@ async function hacer(accion, datos, okMsg) {
 /* ---------- Login ---------- */
 $("#form-login").addEventListener("submit", async (e) => {
   e.preventDefault();
-  clave = $("#clave").value.trim();
+  clave = `${$("#correo").value.trim().toLowerCase()}:${$("#clave").value}`;
   const r = await admin("login");
-  if (!r?.ok) { $("#e-clave").textContent = r?.error || "No se pudo entrar."; return; }
+  if (!r?.ok) { $("#e-clave").textContent = r?.error ? "Correo o contraseña incorrectos." : "No se pudo entrar."; return; }
   guardar("ngn-clave", clave);
   entrar();
 });
@@ -61,7 +61,7 @@ async function cargar() {
     db.from("ngn_matches").select("*").order("round").order("slot"),
     db.from("ngn_settings").select("*").eq("id", 1).maybeSingle(),
   ]);
-  if (!eq?.ok) { toast(eq?.error || "No se pudo cargar.", true); if (/clave/i.test(eq?.error)) { guardar("ngn-clave", null); location.reload(); } return; }
+  if (!eq?.ok) { toast(eq?.error || "No se pudo cargar.", true); if (/clave/i.test(eq?.error || "")) { guardar("ngn-clave", null); location.reload(); } return; }
   equipos = eq.teams; partidos = pa.data || []; if (cf.data) ajustes = cf.data;
   pintar();
 }
@@ -89,35 +89,23 @@ const mapa = () => Object.fromEntries(equipos.map((t) => [t.id, t]));
 function pintar() {
   pintarEquipos(); pintarLlave(); pintarPartidos();
   if (document.activeElement?.id !== "a-minutos") $("#a-minutos").value = ajustes.half_minutes;
-  $("#a-insc").value = String(ajustes.registration_open);
 }
 
 function pintarEquipos() {
-  const ap = equipos.filter((t) => t.status === "aprobado").length;
-  const pe = equipos.length - ap;
-  $("#eq-resumen").textContent = `${ap} confirmados · ${pe} pendientes`;
-  const orden = [...equipos].sort((a, b) => (a.status === b.status ? 0 : a.status === "pendiente" ? -1 : 1));
-  $("#lista-equipos").innerHTML = orden.length ? orden.map((t) => `
+  $("#eq-resumen").textContent = `${equipos.length} ${equipos.length === 1 ? "equipo" : "equipos"} en el campeonato`;
+  $("#lista-equipos").innerHTML = equipos.length ? equipos.map((t) => `
     <div class="item">
       ${escudo(t)}
-      <div>
-        <h3>${esc(t.name)}<span class="estado ${t.status}">${t.status === "aprobado" ? "Confirmado" : "Pendiente"}</span></h3>
-        <p>${t.captain ? `Capitán: ${esc(t.captain)}` : "Sin capitán"}${t.phone ? ` · <a href="https://wa.me/${esc(t.phone.replace(/\D/g, ""))}" target="_blank" rel="noopener">${esc(t.phone)}</a>` : ""}${t.players?.length ? ` · ${t.players.length} jugadores` : ""}</p>
-      </div>
+      <div><h3>${esc(t.name)}</h3></div>
       <div class="acciones">
-        ${t.status === "pendiente"
-          ? `<button class="btn-mini ok" data-ap="${t.id}">Confirmar pago</button>`
-          : `<button class="btn-mini" data-pe="${t.id}">Pendiente</button>`}
         <button class="btn-mini" data-ed="${t.id}">Editar</button>
         <button class="btn-mini peligro" data-del="${t.id}" aria-label="Eliminar ${esc(t.name)}">Eliminar</button>
       </div>
-    </div>`).join("") : `<p style="margin:0;color:var(--tenue)">Todavía no hay equipos. Añade uno o espera las inscripciones de la web.</p>`;
+    </div>`).join("") : `<p style="margin:0;color:var(--tenue)">Todavía no hay equipos. Toca <b>Añadir equipo</b> para sumar el primero.</p>`;
 }
 
 $("#lista-equipos").addEventListener("click", async (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.ap) hacer("set_status", { id: b.dataset.ap, status: "aprobado" }, "Equipo confirmado");
-  if (b.dataset.pe) hacer("set_status", { id: b.dataset.pe, status: "pendiente" }, "Equipo pasado a pendiente");
   if (b.dataset.ed) abrirModal(equipos.find((t) => t.id === b.dataset.ed));
   if (b.dataset.del) {
     const t = equipos.find((x) => x.id === b.dataset.del);
@@ -134,10 +122,6 @@ function abrirModal(t) {
   $("#m-id").value = t?.id || "";
   $("#m-nombre").value = t?.name || "";
   $("#m-sigla").value = t?.short || "";
-  $("#m-estado").value = t?.status || "aprobado";
-  $("#m-capitan").value = t?.captain || "";
-  $("#m-telefono").value = t?.phone || "";
-  $("#m-jugadores").value = (t?.players || []).join("\n");
   const color = t?.color || COLORES[0];
   const radio = [...document.querySelectorAll('[name="m-color"]')].find((r) => r.value === color);
   if (radio) radio.checked = true; else document.querySelector('[name="m-color"]').checked = true;
@@ -150,21 +134,19 @@ $("#form-equipo").addEventListener("submit", async (e) => {
   e.preventDefault();
   if ($("#m-nombre").value.trim().length < 2) { toast("Escribe el nombre del equipo.", true); return; }
   const ok = await hacer("save_team", {
-    id: $("#m-id").value, name: $("#m-nombre").value, short: $("#m-sigla").value, status: $("#m-estado").value,
-    captain: $("#m-capitan").value, phone: $("#m-telefono").value,
+    id: $("#m-id").value, name: $("#m-nombre").value, short: $("#m-sigla").value, status: "aprobado",
     color: document.querySelector('[name="m-color"]:checked')?.value,
-    players: $("#m-jugadores").value.split("\n"),
   }, "Equipo guardado");
   if (ok) modal.close();
 });
 
 /* ---------- Llave ---------- */
 function pintarLlave() {
-  const ap = equipos.filter((t) => t.status === "aprobado").length;
+  const ap = equipos.length;
   const f = fasesPara(ap);
   $("#llave-info").innerHTML = ap < 2
-    ? "Necesitas al menos 2 equipos confirmados para sortear."
-    : `Con <b>${ap}</b> equipos confirmados la llave es de ${f.tam}: se parte en <b>${f.fases[0]}</b>${f.libres ? ` y <b>${f.libres}</b> ${f.libres === 1 ? "equipo pasa" : "equipos pasan"} libre a la siguiente fase` : ""}. El sorteo es al azar.`;
+    ? "Necesitas al menos 2 equipos para sortear."
+    : `Con <b>${ap}</b> equipos la llave es de ${f.tam}: se parte en <b>${f.fases[0]}</b>${f.libres ? ` y <b>${f.libres}</b> ${f.libres === 1 ? "equipo pasa" : "equipos pasan"} libre a la siguiente fase` : ""}. El sorteo es al azar.`;
   $("#admin-llave").innerHTML = partidos.length ? htmlLlave(partidos, mapa()) : `<p style="margin:0;color:var(--tenue)">La llave aún no se sortea.</p>`;
 }
 $("#sortear").addEventListener("click", () => {
@@ -264,9 +246,9 @@ $("#form-ajustes").addEventListener("submit", async (e) => {
   e.preventDefault();
   const nueva = $("#a-clave").value;
   const ok = await hacer("settings", {
-    half_minutes: Number($("#a-minutos").value), registration_open: $("#a-insc").value === "true", new_key: nueva,
+    half_minutes: Number($("#a-minutos").value), new_key: nueva ? `${clave.split(":")[0]}:${nueva}` : "",
   }, "Ajustes guardados");
-  if (ok && nueva) { clave = nueva; guardar("ngn-clave", nueva); $("#a-clave").value = ""; }
+  if (ok && nueva) { clave = `${clave.split(":")[0]}:${nueva}`; guardar("ngn-clave", clave); $("#a-clave").value = ""; }
 });
 
 /* ---------- Arranque ---------- */

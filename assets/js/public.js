@@ -1,5 +1,5 @@
 import {
-  cargarPublico, enVivo, esc, escudo, htmlLlave, fasesPara, nombreFase, COLORES, db,
+  cargarPublico, enVivo, esc, escudo, htmlLlave, fasesPara, nombreFase,
   sincronizarHora, segundosPartido, formatoReloj, tiempoLabel, ahora,
 } from "./core.js";
 
@@ -44,7 +44,7 @@ function pintarFlyer() {
     `<span class="chip"><b>${aprobados.length}</b> ${aprobados.length === 1 ? "equipo" : "equipos"}</span>` +
     (f.fases ? `<span class="chip rojo">Se parte en ${f.fases[0]}</span>` : "");
   if (!aprobados.length) {
-    $("#flyer").innerHTML = `<div class="vacio" style="grid-column:1/-1"><strong>Aún no hay equipos confirmados</strong>Los equipos aparecen aquí apenas la organización confirma su inscripción.<br><a class="btn" href="#inscripcion">Inscribir mi equipo</a></div>`;
+    $("#flyer").innerHTML = `<div class="vacio" style="grid-column:1/-1"><strong>Aún no hay equipos confirmados</strong>La organización está armando la lista. Apenas se sumen los equipos, aparecen aquí con sus colores.</div>`;
     return;
   }
   $("#flyer").innerHTML = aprobados.map((t, i) => `
@@ -52,8 +52,7 @@ function pintarFlyer() {
       <span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
       ${escudo(t)}
       <h3>${esc(t.name)}</h3>
-      ${t.captain ? `<p class="cap">Capitán: <b>${esc(t.captain)}</b></p>` : ""}
-      ${t.players?.length ? `<div class="plantel">${t.players.slice(0, 8).map((p) => `<span>${esc(p)}</span>`).join("")}${t.players.length > 8 ? `<span>+${t.players.length - 8}</span>` : ""}</div>` : ""}
+      <img class="sello" src="assets/img/escudo-u.webp" width="258" height="302" alt="">
     </article>`).join("");
 }
 
@@ -121,7 +120,7 @@ function pintarLlave(mapa) {
 
   $("#llave-cont").innerHTML = ps.length
     ? htmlLlave(ps, mapa)
-    : `<div class="vacio"><strong>Llave por sortear</strong>Con ${aprobados} ${aprobados === 1 ? "equipo confirmado" : "equipos confirmados"} el torneo partiría en ${fasesPara(Math.max(aprobados, 2)).fases[0].toLowerCase()}. El sorteo se hace al cerrar las inscripciones.</div>`;
+    : `<div class="vacio"><strong>Llave por sortear</strong>Con ${aprobados} ${aprobados === 1 ? "equipo confirmado" : "equipos confirmados"} el torneo partiría en ${fasesPara(Math.max(aprobados, 2)).fases[0].toLowerCase()}. El sorteo lo hace la organización antes del primer partido.</div>`;
 }
 
 function pintar() {
@@ -129,9 +128,6 @@ function pintar() {
   pintarFlyer();
   pintarVivo(mapa);
   pintarLlave(mapa);
-  const cerrado = estado.ajustes.registration_open === false;
-  $("#f-enviar").disabled = cerrado;
-  if (cerrado) mostrarAviso("Las inscripciones están cerradas.", false);
 }
 
 async function refrescar() {
@@ -151,48 +147,6 @@ function tic() {
     if (p) el.lastElementChild.textContent = formatoReloj(segundosPartido(p));
   });
 }
-
-/* ---------- Formulario ---------- */
-const form = $("#form-inscripcion");
-$("#colores").innerHTML = COLORES.map((c, i) =>
-  `<label><input type="radio" name="color" value="${c}" ${i === 0 ? "checked" : ""} aria-label="Color ${c}"><span style="--c:${c}"></span></label>`).join("");
-
-function mostrarAviso(txt, ok) {
-  const a = $("#form-aviso");
-  a.textContent = txt; a.className = `aviso ${ok ? "ok" : "mal"}`; a.hidden = false;
-}
-function errorCampo(id, msg) {
-  const el = document.getElementById(`e-${id}`);
-  el.textContent = msg || "";
-  el.closest(".campo").classList.toggle("invalido", !!msg);
-  document.getElementById(`f-${id}`).setAttribute("aria-invalid", msg ? "true" : "false");
-  if (msg) document.getElementById(`f-${id}`).setAttribute("aria-describedby", `e-${id}`);
-}
-
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const nombre = form.nombre.value.trim(), capitan = form.capitan.value.trim(), tel = form.telefono.value.trim();
-  errorCampo("nombre", nombre.length < 2 ? "Escribe el nombre del equipo." : "");
-  errorCampo("capitan", capitan.length < 2 ? "Escribe el nombre del capitán." : "");
-  errorCampo("telefono", tel.replace(/\D/g, "").length < 8 ? "Escribe un teléfono válido." : "");
-  const primero = form.querySelector('[aria-invalid="true"]');
-  if (primero) { primero.focus(); return; }
-
-  const btn = $("#f-enviar");
-  btn.disabled = true; btn.textContent = "Enviando…";
-  const jugadores = form.jugadores.value.split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 25);
-  const { data, error } = await db.rpc("ngn_register_team", {
-    p_name: nombre, p_captain: capitan, p_phone: tel, p_color: form.color.value, p_players: jugadores,
-  });
-  btn.disabled = false; btn.textContent = "Enviar inscripción";
-  if (error || !data?.ok) {
-    const msg = data?.error || "No se pudo enviar. Revisa tu conexión e intenta de nuevo.";
-    if (/nombre/i.test(msg)) errorCampo("nombre", msg); else mostrarAviso(msg, false);
-    return;
-  }
-  form.reset();
-  mostrarAviso(`¡Listo! "${nombre}" quedó inscrito como pendiente. La organización te contactará para confirmar el pago.`, true);
-});
 
 /* ---------- Arranque ---------- */
 await sincronizarHora();
