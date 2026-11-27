@@ -30,6 +30,7 @@
         <li><a href="#equipos">Equipos</a></li>
         <li><a href="#vivo">En vivo</a></li>
         <li><a href="#llave">Llave</a></li>
+        <li><a href="#cancha">La cancha</a></li>
         <li><a href="#la-u">La hinchada</a></li>
       </ul>
       <a class="btn nav-cta" href="#vivo">Partido en vivo</a>
@@ -77,7 +78,6 @@
         <figure class="afiche">
           <img src="assets/img/afiche.jpg" width="1101" height="1446" alt="Afiche del Campeonato Nonguen Pro Fondos 100 Años: sábado 19 de diciembre desde las 16 horas en Canchas Ríos de Chile, venta de bebestibles y comestibles." fetchpriority="high">
         </figure>
-        <img class="sticker" src="assets/img/emblema-dinastia.webp" width="234" height="303" alt="Emblema de la hinchada de Nonguen: La Dinastía Sigue">
         </div>
       </div>
     </section>
@@ -128,13 +128,36 @@
       </div>
     </section>
 
+    <section id="cancha" class="sec-alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="kicker">Canchas Ríos de Chile</span>
+            <h2 class="titulo">Así se vive en la cancha</h2>
+          </div>
+        </div>
+        <div class="galeria">
+          <figure class="g-item g-foto">
+            <img src="assets/media/cancha-noche.jpg" width="1200" height="1600" alt="La cancha de noche con los focos encendidos, la hinchada en la reja y los lienzos de Nonguen y Hualpén" loading="lazy">
+          </figure>
+          <figure class="g-item g-video">
+            <video src="assets/media/video3.mp4" poster="assets/media/video3-poster.jpg" muted loop playsinline preload="none" aria-label="Video de la cancha con el mural de Los de Abajo"></video>
+            <button class="g-play" type="button" aria-label="Pausar video" aria-pressed="false"><span></span></button>
+          </figure>
+          <figure class="g-item g-video">
+            <video src="assets/media/video2.mp4" poster="assets/media/video2-poster.jpg" muted loop playsinline preload="none" aria-label="Video de la hinchada con bengalas rojas frente al lienzo"></video>
+            <button class="g-play" type="button" aria-label="Pausar video" aria-pressed="false"><span></span></button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section id="la-u" class="sec-u">
       <div class="wrap u-grid">
         <div class="u-arte">
           <figure class="u-hinchada">
             <img src="assets/img/hinchada.webp" width="306" height="284" alt="Ilustración de la hinchada azul de Nonguen con banderas y bengalas" loading="lazy">
           </figure>
-          <img class="u-parche" src="assets/img/parche-los-de-abajo.webp" width="302" height="301" alt="Parche de Los de Abajo Nonguen" loading="lazy">
         </div>
         <div>
           <span class="kicker kicker-escudo"><img src="assets/img/escudo-u.webp" width="258" height="302" alt="">Los de Abajo · Nonguen</span>
@@ -144,6 +167,7 @@
           <div class="u-firma">
             <img src="assets/img/escudo-u.webp" width="258" height="302" alt="Escudo de la Universidad de Chile">
             <img src="assets/img/ngn.webp" width="301" height="147" alt="NGN, Nonguen" class="u-ngn">
+            <img src="assets/img/parche-los-de-abajo.webp" width="302" height="301" alt="Parche de Los de Abajo Nonguen" class="u-parche" loading="lazy">
             <span>Centenario azul<br><b>1927 – 2027</b></span>
           </div>
         </div>
@@ -165,6 +189,16 @@
       </a>
     </div>
   </footer>
+
+  <div class="musica" id="musica">
+    <button class="musica-btn" type="button" aria-pressed="false" aria-label="Reproducir Pasión Infinita">
+      <span class="ecual" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="musica-txt"><small>Al León</small>Pasión Infinita</span>
+      <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      <svg class="ic-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+    </button>
+    <audio id="cancion" src="assets/media/pasion-infinita.mp3" preload="none" loop></audio>
+  </div>
 
   <script type="module" src="assets/js/public.js"></script>
 </body>

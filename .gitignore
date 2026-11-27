@@ -3,3 +3,5 @@
 ~$*
 *.docx
 .DS_Store
+/assets/videos y fotos/
+/*.mp3

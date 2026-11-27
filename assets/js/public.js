@@ -109,18 +109,20 @@ function pintarLlave(mapa) {
     activa = enCurso ? nombreFase(conteo[enCurso.round]) : "Final";
   } else {
     const f = fasesPara(Math.max(aprobados, 2));
-    fases = f.fases; activa = fases[0];
+    fases = f.fases; activa = aprobados >= 2 ? fases[0] : null;
   }
   const todas = ["Octavos de final", "Cuartos de final", "Semifinal", "Final"];
   const lista = fases.length > 4 ? fases : todas;
   $("#formato").innerHTML = lista.map((f) => {
     const usa = fases.includes(f);
-    return `<div class="fase ${f === activa ? "activa" : ""}" ${usa ? "" : 'style="opacity:.45"'}>${f}<small>${f === activa ? (ps.length ? "Fase en juego" : "Fase de inicio") : usa ? "Se juega" : "No se juega"}</small></div>`;
+    return `<div class="fase ${f === activa ? "activa" : ""}" ${usa || !activa ? "" : 'style="opacity:.45"'}>${f}<small>${f === activa ? (ps.length ? "Fase en juego" : "Fase de inicio") : !activa ? "Según equipos" : usa ? "Se juega" : "No se juega"}</small></div>`;
   }).join("");
 
   $("#llave-cont").innerHTML = ps.length
     ? htmlLlave(ps, mapa)
-    : `<div class="vacio"><strong>Llave por sortear</strong>Con ${aprobados} ${aprobados === 1 ? "equipo confirmado" : "equipos confirmados"} el torneo partiría en ${fasesPara(Math.max(aprobados, 2)).fases[0].toLowerCase()}. El sorteo lo hace la organización antes del primer partido.</div>`;
+    : aprobados < 2
+    ? `<div class="vacio"><strong>Llave por sortear</strong>La llave se arma apenas la organización sume los equipos. Con 2 es final directa, con 3 o 4 se parte en semifinal, hasta 8 en cuartos y hasta 16 en octavos.</div>`
+    : `<div class="vacio"><strong>Llave por sortear</strong>Con ${aprobados} ${aprobados === 1 ? "equipo" : "equipos"} el torneo partiría en ${fasesPara(Math.max(aprobados, 2)).fases[0].toLowerCase()}. El sorteo lo hace la organización antes del primer partido.</div>`;
 }
 
 function pintar() {
@@ -145,6 +147,57 @@ function tic() {
   document.querySelectorAll("[data-reloj]").forEach((el) => {
     const p = estado.partidos.find((x) => x.id === el.dataset.reloj);
     if (p) el.lastElementChild.textContent = formatoReloj(segundosPartido(p));
+  });
+}
+
+/* ---------- Videos de la cancha ---------- */
+const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".g-video").forEach((fig) => {
+  const v = fig.querySelector("video"), b = fig.querySelector(".g-play");
+  let pausadoPorUsuario = sinMovimiento;
+  const marcar = () => {
+    const parado = v.paused;
+    b.setAttribute("aria-pressed", String(parado));
+    b.setAttribute("aria-label", parado ? "Reproducir video" : "Pausar video");
+  };
+  v.addEventListener("play", marcar); v.addEventListener("pause", marcar); marcar();
+  b.addEventListener("click", () => {
+    if (v.paused) { pausadoPorUsuario = false; v.play().catch(() => {}); }
+    else { pausadoPorUsuario = true; v.pause(); }
+  });
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !pausadoPorUsuario) v.play().catch(() => {});
+    else if (!e.isIntersecting) v.pause();
+  }, { threshold: 0.35 }).observe(fig);
+});
+
+/* ---------- Canción: Pasión Infinita ---------- */
+const musica = $("#musica"), cancion = $("#cancion"), btnMusica = musica.querySelector(".musica-btn");
+const leerPref = () => { try { return localStorage.getItem("ngn-musica"); } catch { return null; } };
+const guardarPref = (v) => { try { localStorage.setItem("ngn-musica", v); } catch {} };
+cancion.volume = 0.55;
+const pintarMusica = () => {
+  const suena = !cancion.paused;
+  musica.classList.toggle("sonando", suena);
+  btnMusica.setAttribute("aria-pressed", String(suena));
+  btnMusica.setAttribute("aria-label", suena ? "Pausar Pasión Infinita" : "Reproducir Pasión Infinita");
+};
+cancion.addEventListener("play", pintarMusica);
+cancion.addEventListener("pause", pintarMusica);
+btnMusica.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (cancion.paused) { guardarPref("on"); cancion.play().catch(() => {}); }
+  else { guardarPref("off"); cancion.pause(); }
+});
+// El navegador no deja sonar música sin un toque previo: se intenta al cargar y, si no, al primer toque en la página.
+if (leerPref() !== "off") {
+  cancion.play().catch(() => {
+    const alPrimerToque = (e) => {
+      if (e.target.closest?.(".musica, .g-play, video")) return;
+      if (leerPref() !== "off" && cancion.paused) cancion.play().catch(() => {});
+    };
+    window.addEventListener("pointerdown", alPrimerToque, { once: true, capture: true });
+    window.addEventListener("keydown", alPrimerToque, { once: true, capture: true });
   });
 }
 
