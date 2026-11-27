@@ -395,13 +395,19 @@ main > section { position: relative; padding: clamp(80px, 10vw, 128px) 0; }
 
 .franja {
   position: relative; overflow: hidden; background: var(--rojo); color: #fff;
-  border-block: 3px solid #fff; transform: skewY(-2deg); margin: 12px 0; z-index: 2;
+  border-block: 3px solid #fff; margin: 0; z-index: 2;
 }
+.franja-pista {
+  display: flex; width: max-content; will-change: transform;
+  animation: franja 38s linear infinite;
+}
+.franja:hover .franja-pista { animation-play-state: paused; }
 .franja-fila {
-  display: flex; align-items: center; justify-content: flex-start; gap: clamp(16px, 2.4vw, 32px);
-  padding: 14px var(--gutter); white-space: nowrap; transform: skewY(2deg);
+  display: flex; flex: none; align-items: center; gap: clamp(20px, 2.6vw, 36px);
+  padding: 18px clamp(10px, 1.3vw, 18px); white-space: nowrap;
 }
-.franja span { font: italic 800 clamp(22px, 2.6vw, 34px)/1 var(--display); text-transform: uppercase; letter-spacing: 0.01em; }
+@keyframes franja { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.franja span { font: italic 800 clamp(22px, 2.6vw, 34px)/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.02em; padding-inline: 0.1em; }
 .franja img { width: clamp(26px, 2.6vw, 36px); height: auto; flex: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35)); }
 .franja img.f-ngn { width: clamp(44px, 4.4vw, 60px); border-radius: 4px; border: 2px solid #fff; }
 
@@ -487,7 +493,6 @@ main > section { position: relative; padding: clamp(80px, 10vw, 128px) 0; }
   .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g-foto { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
   .u-arte { max-width: 340px; margin-bottom: 32px; }
-  .franja-fila { justify-content: flex-start; }
   .afiche { max-width: 420px; width: 100%; max-height: none; }
   .hero { padding-top: 96px; }
 }
@@ -522,6 +527,7 @@ main > section { position: relative; padding: clamp(80px, 10vw, 128px) 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .franja-pista { animation: none !important; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
 }
 
